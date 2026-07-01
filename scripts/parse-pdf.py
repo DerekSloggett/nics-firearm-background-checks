@@ -101,7 +101,7 @@ def parse_page(page):
     table = pd.DataFrame([ [ month ] + row for row in _table ])
 
     table.columns = COLUMNS
-    table[table.columns[2:]] = table[table.columns[2:]].applymap(parse_value)
+    table[table.columns[2:]] = table[table.columns[2:]].map(parse_value)
 
     table.loc[(table["state"] == "llinois"), "state"] = "Illinois"
     table = table.loc[lambda df: df["state"].fillna("").str.strip() != ""]

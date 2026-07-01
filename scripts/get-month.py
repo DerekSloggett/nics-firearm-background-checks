@@ -15,7 +15,7 @@ def parse_date(pdf):
 
 if __name__ == "__main__":
     URL = "https://www.fbi.gov/file-repository/active_records_in_the_nics-index.pdf"
-    raw = requests.get(URL).content
-    pdf = pdfplumber.load(BytesIO(raw))
+    raw = requests.get(URL, timeout=30).content
+    pdf = pdfplumber.open(BytesIO(raw))
     d = parse_date(pdf)
     print(d.strftime("%Y-%m"))
