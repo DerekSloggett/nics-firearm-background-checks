@@ -8,12 +8,23 @@ from matplotlib.dates import MonthLocator
 import seaborn as sb
 sb.set()
 
-checks = (
-    pd.read_csv(sys.stdin)
-    .assign(
-        month_dt = lambda df: pd.to_datetime(df["month"], format = "%Y-%m")
+try:
+    checks = (
+        pd.read_csv(sys.stdin)
+        .assign(
+            month_dt = lambda df: pd.to_datetime(df["month"], format = "%Y-%m")
+        )
     )
-)
+except pd.errors.EmptyDataError:
+    sys.stderr.write("Error: no CSV data provided on stdin.\n")
+    sys.exit(1)
+except KeyError as e:
+    sys.stderr.write("Error: missing expected column in CSV: {0}\n".format(e))
+    sys.exit(1)
+
+if len(checks) == 0:
+    sys.stderr.write("Error: CSV contains no data rows.\n")
+    sys.exit(1)
 
 checks["year_int"] = checks["month"].apply(lambda x: int(x.split("-")[0]))
 checks["month_int"] = checks["month"].apply(lambda x: int(x.split("-")[1]))
